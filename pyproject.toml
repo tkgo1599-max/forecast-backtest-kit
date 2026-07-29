@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Gowtham Thirukkovalluri", email = "tkgo1599@gmail.com" }]
-dependencies = ["lightgbm>=4.0", "numpy>=1.24"]
+dependencies = ["lightgbm>=4.0", "numpy>=1.24", "scikit-learn>=1.3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]

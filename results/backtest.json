@@ -1,0 +1,147 @@
+{
+  "origins": [
+    232,
+    260,
+    288,
+    316,
+    344,
+    372
+  ],
+  "segments": [
+    {
+      "model": "lightgbm",
+      "segment": "all",
+      "n_forecasts": 3233,
+      "wape": 0.1419,
+      "mape_nonzero_pct": 37.71,
+      "mape_excluded_days": 21,
+      "bias": 0.0015
+    },
+    {
+      "model": "lightgbm",
+      "segment": "cold-start",
+      "n_forecasts": 377,
+      "wape": 0.1348,
+      "mape_nonzero_pct": 48.62,
+      "mape_excluded_days": 6,
+      "bias": 0.0197
+    },
+    {
+      "model": "lightgbm",
+      "segment": "head",
+      "n_forecasts": 252,
+      "wape": 0.0787,
+      "mape_nonzero_pct": 8.12,
+      "mape_excluded_days": 0,
+      "bias": -0.0012
+    },
+    {
+      "model": "lightgbm",
+      "segment": "tail",
+      "n_forecasts": 1680,
+      "wape": 0.3554,
+      "mape_nonzero_pct": 51.26,
+      "mape_excluded_days": 15,
+      "bias": 0.0019
+    },
+    {
+      "model": "lightgbm",
+      "segment": "torso",
+      "n_forecasts": 924,
+      "wape": 0.1568,
+      "mape_nonzero_pct": 16.99,
+      "mape_excluded_days": 0,
+      "bias": -0.0005
+    },
+    {
+      "model": "moving-average-28",
+      "segment": "all",
+      "n_forecasts": 3233,
+      "wape": 0.2171,
+      "mape_nonzero_pct": 41.74,
+      "mape_excluded_days": 21,
+      "bias": -0.0136
+    },
+    {
+      "model": "moving-average-28",
+      "segment": "cold-start",
+      "n_forecasts": 377,
+      "wape": 0.2127,
+      "mape_nonzero_pct": 50.79,
+      "mape_excluded_days": 6,
+      "bias": -0.0143
+    },
+    {
+      "model": "moving-average-28",
+      "segment": "head",
+      "n_forecasts": 252,
+      "wape": 0.1847,
+      "mape_nonzero_pct": 17.24,
+      "mape_excluded_days": 0,
+      "bias": -0.019
+    },
+    {
+      "model": "moving-average-28",
+      "segment": "tail",
+      "n_forecasts": 1680,
+      "wape": 0.3879,
+      "mape_nonzero_pct": 54.37,
+      "mape_excluded_days": 15,
+      "bias": -0.0174
+    },
+    {
+      "model": "moving-average-28",
+      "segment": "torso",
+      "n_forecasts": 924,
+      "wape": 0.2078,
+      "mape_nonzero_pct": 22.02,
+      "mape_excluded_days": 0,
+      "bias": -0.0061
+    },
+    {
+      "model": "seasonal-naive",
+      "segment": "all",
+      "n_forecasts": 3233,
+      "wape": 0.2365,
+      "mape_nonzero_pct": 51.27,
+      "mape_excluded_days": 21,
+      "bias": -0.0127
+    },
+    {
+      "model": "seasonal-naive",
+      "segment": "cold-start",
+      "n_forecasts": 377,
+      "wape": 0.2148,
+      "mape_nonzero_pct": 64.38,
+      "mape_excluded_days": 6,
+      "bias": -0.0279
+    },
+    {
+      "model": "seasonal-naive",
+      "segment": "head",
+      "n_forecasts": 252,
+      "wape": 0.1653,
+      "mape_nonzero_pct": 14.71,
+      "mape_excluded_days": 0,
+      "bias": -0.0135
+    },
+    {
+      "model": "seasonal-naive",
+      "segment": "tail",
+      "n_forecasts": 1680,
+      "wape": 0.5224,
+      "mape_nonzero_pct": 68.44,
+      "mape_excluded_days": 15,
+      "bias": -0.0135
+    },
+    {
+      "model": "seasonal-naive",
+      "segment": "torso",
+      "n_forecasts": 924,
+      "wape": 0.2445,
+      "mape_nonzero_pct": 25.02,
+      "mape_excluded_days": 0,
+      "bias": -0.0072
+    }
+  ]
+}
