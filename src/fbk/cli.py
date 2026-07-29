@@ -11,7 +11,7 @@ from pathlib import Path
 from fbk import __version__
 from fbk.backtest import rolling_backtest
 from fbk.datagen import PanelSpec, generate_panel
-from fbk.features import build_features
+from fbk.features import PanelStore
 from fbk.models import LightGBMForecaster, MovingAverage, SeasonalNaive
 
 
@@ -26,10 +26,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     panel = generate_panel(PanelSpec(n_skus=args.skus, n_days=args.days))
-    features = build_features(panel)
+    store = PanelStore(panel)
     first_origin = args.days - 6 * args.step
     report = rolling_backtest(
-        features,
+        store,
         models=[SeasonalNaive(), MovingAverage(), LightGBMForecaster()],
         first_origin=first_origin,
         last_origin=args.days - args.horizon,

@@ -12,7 +12,7 @@ from fbk.features import FEATURE_COLUMNS
 
 
 class SeasonalNaive:
-    """Forecast = demand 7 days ago (lag_7), fallback lag_1, else 0."""
+    """Forecast = last known same-weekday demand (snaive column, as-of anchored)."""
 
     name = "seasonal-naive"
 
@@ -22,8 +22,8 @@ class SeasonalNaive:
     def predict(self, rows: list[dict]) -> list[float]:
         out = []
         for r in rows:
-            if r["lag_7"] is not None:
-                out.append(float(r["lag_7"]))
+            if r["snaive"] is not None:
+                out.append(float(r["snaive"]))
             elif r["lag_1"] is not None:
                 out.append(float(r["lag_1"]))
             else:

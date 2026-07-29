@@ -36,13 +36,15 @@ class BacktestReport:
 
 
 def rolling_backtest(
-    features: list[dict],
+    store,
     models: list,
     first_origin: int,
     last_origin: int,
     step_days: int = 28,
     horizon: int = 14,
 ) -> BacktestReport:
+    """`store` is a fbk.features.PanelStore. Forecasts for origin O are made
+    as-of day O-1 (the last fully observed day)."""
     if first_origin >= last_origin:
         raise ValueError("first_origin must be < last_origin")
     report = BacktestReport()
@@ -50,8 +52,8 @@ def rolling_backtest(
 
     origin = first_origin
     while origin <= last_origin:
-        train = [r for r in features if r["day"] < origin]
-        test = [r for r in features if origin <= r["day"] < origin + horizon]
+        train = store.train_features(before_day=origin)
+        test = store.test_features(asof=origin - 1, horizon=horizon)
         if not train or not test:
             origin += step_days
             continue
