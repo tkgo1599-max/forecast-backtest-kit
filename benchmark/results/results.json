@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-07-29T15:51:34-0400",
+  "python": "3.10.12",
+  "machine": "x86_64",
+  "conditions": "full backtest: sql features x4 horizons, 3 models, 6 origins, h=14",
+  "rows": [
+    {
+      "skus": 20,
+      "panel_rows": 7208,
+      "origins": 6,
+      "wall_s": 10.26,
+      "lgbm_wape": 0.1481,
+      "naive_wape": 0.2381,
+      "relative_improvement_pct": 37.8
+    },
+    {
+      "skus": 40,
+      "panel_rows": 14429,
+      "origins": 6,
+      "wall_s": 18.38,
+      "lgbm_wape": 0.1395,
+      "naive_wape": 0.2349,
+      "relative_improvement_pct": 40.6
+    },
+    {
+      "skus": 80,
+      "panel_rows": 28889,
+      "origins": 6,
+      "wall_s": 42.47,
+      "lgbm_wape": 0.1426,
+      "naive_wape": 0.2348,
+      "relative_improvement_pct": 39.3
+    }
+  ]
+}

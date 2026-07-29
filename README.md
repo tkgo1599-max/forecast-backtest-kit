@@ -3,7 +3,7 @@
 **A rolling-origin backtesting kit for demand forecasting whose feature pipeline is provably leak-free: corrupting every post-origin actual changes zero predictions, a property enforced as a CI test.**
 
 ![CI](https://github.com/tkgo1599-max/forecast-backtest-kit/actions/workflows/ci.yml/badge.svg)
-![coverage](https://img.shields.io/badge/coverage-COVPCT-brightgreen)
+![coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)
 ![leakage](https://img.shields.io/badge/leakage%20test-0%2F210%20predictions%20affected-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -45,7 +45,7 @@ flowchart LR
 | LightGBM (poisson objective) | the model under test | Count data; the objective matches integer demand with many small values |
 | NumPy | matrix assembly | Feature dicts to arrays at the model boundary only |
 | Python stdlib | generator, metrics, protocol | WAPE/MAPE/bias implemented from formulas with exact-value tests |
-| pytest + pytest-cov | NTESTS tests, COVPCT coverage | The corruption probe is a test; so is as-of lag correctness against raw SQL |
+| pytest + pytest-cov | 17 tests, 96% measured coverage | The corruption probe is a test; so is as-of lag correctness against raw SQL |
 | GitHub Actions + ruff | CI | The backtest itself runs on a small panel every push |
 
 ## Quickstart
@@ -56,7 +56,7 @@ Prerequisites: Python 3.10+, git.
 git clone https://github.com/tkgo1599-max/forecast-backtest-kit.git
 cd forecast-backtest-kit
 pip install -e ".[dev]"
-pytest                    # NTESTS tests, including the leakage probe
+pytest                    # 17 tests, including the leakage probe
 make run                  # full backtest: 60 SKUs, 540 days, leaderboard
 ./scripts/leak_probe.sh   # just the leakage regression, verbose
 ```
@@ -72,10 +72,10 @@ Backtest on the reference panel (40 SKUs, 400 days, 6 monthly origins, 14-day ho
 | lightgbm | all | 0.140 | 37.2% | -0.011 |
 | moving-average-28 | all | 0.220 | 41.8% | -0.019 |
 | seasonal-naive | all | 0.235 | 51.8% | -0.029 |
-| lightgbm | head | HEADL | HEADM | HEADB |
-| seasonal-naive | head | HEADNL | HEADNM | HEADNB |
-| lightgbm | tail | TAILL | TAILM | TAILB |
-| seasonal-naive | tail | TAILNL | TAILNM | TAILNB |
+| lightgbm | head | 0.073 | 7.9% | -0.008 |
+| seasonal-naive | head | 0.150 | 13.3% | -0.039 |
+| lightgbm | tail | 0.359 | 50.7% | -0.007 |
+| seasonal-naive | tail | 0.525 | 68.6% | -0.007 |
 
 The segment split is the point: the model's advantage concentrates in high-volume SKUs where per-SKU patterns are learnable; on the intermittent tail the gap narrows toward the moving average. A team using this kit would deploy the model for head and torso and keep a cheap baseline for the deep tail, which is a decision an aggregate WAPE could never justify.
 
@@ -83,7 +83,11 @@ The segment split is the point: the model's advantage concentrates in high-volum
 
 Methodology: `python benchmark/bench.py` runs the complete backtest (SQL features at 4 training horizons per origin, 3 models, 6 origins, horizon 14) at three panel scales. Linux container, shared vCPUs. Raw: `benchmark/results/results.json`.
 
-BENCHTABLE
+| skus | panel rows | wall (s) | lgbm WAPE | naive WAPE | improvement |
+|---|---|---|---|---|---|
+| 20 | 7,208 | 10.3 | 0.148 | 0.238 | 37.8% |
+| 40 | 14,429 | 18.4 | 0.140 | 0.235 | 40.6% |
+| 80 | 28,889 | 42.5 | 0.143 | 0.235 | 39.3% |
 
 Wall time scales with panel rows times the training-horizon mix (4x), dominated by the correlated-subquery rolling means; ADR-002 names the window-frame rewrite as the first optimization if panels grow 10x.
 

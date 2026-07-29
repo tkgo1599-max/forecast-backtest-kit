@@ -45,7 +45,24 @@ def bench(n_skus: int, n_days: int = 400) -> dict:
 
 
 def main() -> None:
-    rows = [bench(k) for k in (20, 60, 120)]
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skus", type=int, default=None,
+                        help="run a single panel size and merge into results")
+    args = parser.parse_args()
+
+    out = Path(__file__).parent / "results" / "results.json"
+    existing = {}
+    if out.exists():
+        for row in json.loads(out.read_text()).get("rows", []):
+            existing[row["skus"]] = row
+
+    sizes = [args.skus] if args.skus else [20, 40, 80]
+    for k in sizes:
+        existing[k] = bench(k)
+        print(f"done: {k} skus")
+    rows = [existing[k] for k in sorted(existing)]
     payload = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "python": platform.python_version(),

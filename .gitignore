@@ -12,3 +12,5 @@ htmlcov/
 .ruff_cache/
 .env
 results/*.tmp
+results/backtest.json
+results/grid.json
